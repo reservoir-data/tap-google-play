@@ -64,7 +64,7 @@ preview = true
 [tool.ruff]
 line-length = 88
 src = [
-  "tap_google_play",
+  "src",
   "tests",
 ]
 [tool.ruff.lint]
@@ -132,7 +132,7 @@ env_list = [
 [tool.tox.env.dependencies]
 description = "check for unused, missing and transitive dependencies"
 dependency_groups = [ "dev" ]
-commands = [ [ "deptry", "." ] ]
+commands = [ [ "deptry", "src" ] ]
 labels = [ "check" ]
 [tool.tox.env.test]
 description = "run tests on Python {py_dot_ver}"
@@ -140,8 +140,8 @@ description = "run tests on Python {py_dot_ver}"
 description = "type checks"
 dependency_groups = [ "dev" ]
 commands = [
-  [ "mypy", "tap_google_play" ],
-  [ "ty", "check", "tap_google_play" ],
+  [ "mypy", "src" ],
+  [ "ty", "check", "src" ],
 ]
 labels = [ "check" ]
 [tool.tox.env_run_base]
