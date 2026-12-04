@@ -25,9 +25,3 @@ jobs:
       test-vars: |
         TAP_GOOGLE_PLAY_APP_ID=com.ifountain.opsgenie
         PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1
-      runtime-paths: |
-        tap_google_play/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
