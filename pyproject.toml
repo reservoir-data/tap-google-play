@@ -44,6 +44,7 @@ tap-google-play = "tap_google_play.tap:TapGooglePlay.cli"
 
 [dependency-groups]
 dev = [
+  "deptry>=0.25",
   "mypy>=1.11.1",
   "prek>=0.2.3",
   "pytest>=9",
@@ -73,9 +74,6 @@ select = [
 ignore = [
   "DJ",     # flake8-django
   "FIX002", # line-contains-todo
-]
-per-file-ignores."noxfile.py" = [
-  "ANN",
 ]
 per-file-ignores."tests/*" = [
   "ANN201", # missing-return-type-public-function
@@ -123,3 +121,31 @@ log_level = "INFO"
 minversion = "9"
 strict = true
 testpaths = [ "tests" ]
+
+[tool.tox]
+requires = [ "tox>=4.55", "tox-uv>=1.35" ]
+env_list = [
+  "dependencies",
+  "test",
+  "typing",
+]
+[tool.tox.env.dependencies]
+description = "check for unused, missing and transitive dependencies"
+dependency_groups = [ "dev" ]
+commands = [ [ "deptry", "." ] ]
+labels = [ "check" ]
+[tool.tox.env.test]
+description = "run tests on Python {py_dot_ver}"
+[tool.tox.env.typing]
+description = "type checks"
+dependency_groups = [ "dev" ]
+commands = [
+  [ "mypy", "tap_google_play" ],
+  [ "ty", "check", "tap_google_play" ],
+]
+labels = [ "check" ]
+[tool.tox.env_run_base]
+runner = "uv-venv-lock-runner"
+dependency_groups = [ "dev" ]
+pass_env = [ "TAP_GOOGLE_PLAY_*" ]
+commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
