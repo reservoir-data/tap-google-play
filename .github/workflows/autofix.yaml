@@ -16,8 +16,8 @@ env:
   FORCE_COLOR: 1
   # renovate: datasource=pypi depName=uv
   UV_VERSION: 0.12.5
-  # renovate: datasource=pypi depName=nox
-  NOX_VERSION: 2026.8.10
+  # renovate: datasource=pypi depName=prek
+  PREK_VERSION: 0.6.0
 
 jobs:
   lint:
@@ -31,18 +31,15 @@ jobs:
       with:
         persist-credentials: false
 
-    - name: Set up Python
-      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-
     - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
       with:
         version: ${{ env.UV_VERSION }}
 
-    - name: Run lint checks
+    - name: Run pre-commit
       continue-on-error: true
       run: >
         uvx
-        --with nox=="${NOX_VERSION}"
-        nox --verbose -s lint
+        --with prek=="${PREK_VERSION}"
+        prek run --show-diff-on-failure --all-files
 
     - uses: autofix-ci/action@c5b2d67aa2274e7b5a18224e8171550871fc7e4a # v1.3.4
