@@ -15,7 +15,7 @@ concurrency:
 env:
   FORCE_COLOR: 1
   # renovate: datasource=pypi depName=uv
-  UV_VERSION: 0.12.5
+  UV_VERSION: 0.13.10
   # renovate: datasource=pypi depName=prek
   PREK_VERSION: 0.6.0
 
